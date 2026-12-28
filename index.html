@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>旅行購物清單</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@900&display=swap" rel="stylesheet">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛍️</text></svg>">
 <style>
 :root{
@@ -256,6 +258,52 @@ dialog.staff{margin:0;width:100%;max-width:none;height:100%;max-height:none;bord
 
 .toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);font-size:13.5px;padding:9px 15px;border-radius:999px;z-index:60;opacity:0;transition:opacity .2s;pointer-events:none}
 .toast.on{opacity:1}
+
+/* ── Japanese New Year season (trip dates cover 1 Jan) ── */
+:root[data-season="newyear"]{--bg:#F6EFE3; --surface:#FFFCF6; --surface2:#FAF4EA; --sand:#F0E0BC; --sand-ink:#6E4A0A;
+  --ink:#211A17; --muted:#594A40; --faint:#6E5E52;
+  --line:#E6DAC6; --line2:#EFE6D6;
+  --sea:#A52A21; --sea-soft:#F9E5DF; --sea-deep:#86201A;
+  --coral:#25406B; --coral-soft:#E4EAF4;
+  --amber:#7E5A10; --amber-soft:#F6EBD2;
+  --shadow:0 1px 2px rgba(60,30,10,.06),0 6px 16px rgba(60,30,10,.06);
+  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='%23F6EFE3' stroke='%23D9C08A' stroke-width='1'%3E%3Ccircle cx='0' cy='10' r='19.5'/%3E%3Ccircle cx='0' cy='10' r='14'/%3E%3Ccircle cx='0' cy='10' r='8.5'/%3E%3Ccircle cx='0' cy='10' r='3'/%3E%3Ccircle cx='40' cy='10' r='19.5'/%3E%3Ccircle cx='40' cy='10' r='14'/%3E%3Ccircle cx='40' cy='10' r='8.5'/%3E%3Ccircle cx='40' cy='10' r='3'/%3E%3Ccircle cx='20' cy='20' r='19.5'/%3E%3Ccircle cx='20' cy='20' r='14'/%3E%3Ccircle cx='20' cy='20' r='8.5'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");}
+@media (prefers-color-scheme:dark){:root[data-season="newyear"]:not([data-theme="light"]){--bg:#14100E; --surface:#1F1815; --surface2:#29201C; --sand:#3A2C14; --sand-ink:#ECCD86;
+  --ink:#F3EBDD; --muted:#C9BAA8; --faint:#AD9C88;
+  --line:#3A2D27; --line2:#2B221E;
+  --sea:#FF8D78; --sea-soft:#3E1C17; --sea-deep:#FFB2A3;
+  --coral:#A9C1EE; --coral-soft:#1D2740;
+  --amber:#E8BC62; --amber-soft:#33280F;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.25);
+  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='%2314100E' stroke='%234A3A1E' stroke-width='1'%3E%3Ccircle cx='0' cy='10' r='19.5'/%3E%3Ccircle cx='0' cy='10' r='14'/%3E%3Ccircle cx='0' cy='10' r='8.5'/%3E%3Ccircle cx='0' cy='10' r='3'/%3E%3Ccircle cx='40' cy='10' r='19.5'/%3E%3Ccircle cx='40' cy='10' r='14'/%3E%3Ccircle cx='40' cy='10' r='8.5'/%3E%3Ccircle cx='40' cy='10' r='3'/%3E%3Ccircle cx='20' cy='20' r='19.5'/%3E%3Ccircle cx='20' cy='20' r='14'/%3E%3Ccircle cx='20' cy='20' r='8.5'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");}}
+:root[data-season="newyear"][data-theme="dark"]{--bg:#14100E; --surface:#1F1815; --surface2:#29201C; --sand:#3A2C14; --sand-ink:#ECCD86;
+  --ink:#F3EBDD; --muted:#C9BAA8; --faint:#AD9C88;
+  --line:#3A2D27; --line2:#2B221E;
+  --sea:#FF8D78; --sea-soft:#3E1C17; --sea-deep:#FFB2A3;
+  --coral:#A9C1EE; --coral-soft:#1D2740;
+  --amber:#E8BC62; --amber-soft:#33280F;
+  --shadow:0 1px 2px rgba(0,0,0,.35),0 6px 16px rgba(0,0,0,.25);
+  --seigaiha:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='20' viewBox='0 0 40 20'%3E%3Cg fill='%2314100E' stroke='%234A3A1E' stroke-width='1'%3E%3Ccircle cx='0' cy='10' r='19.5'/%3E%3Ccircle cx='0' cy='10' r='14'/%3E%3Ccircle cx='0' cy='10' r='8.5'/%3E%3Ccircle cx='0' cy='10' r='3'/%3E%3Ccircle cx='40' cy='10' r='19.5'/%3E%3Ccircle cx='40' cy='10' r='14'/%3E%3Ccircle cx='40' cy='10' r='8.5'/%3E%3Ccircle cx='40' cy='10' r='3'/%3E%3Ccircle cx='20' cy='20' r='19.5'/%3E%3Ccircle cx='20' cy='20' r='14'/%3E%3Ccircle cx='20' cy='20' r='8.5'/%3E%3Ccircle cx='20' cy='20' r='3'/%3E%3C/g%3E%3C/svg%3E");}
+.ume,.cord{display:none}
+[data-season="newyear"] header{position:relative;isolation:isolate}
+[data-season="newyear"] header::before{content:"";position:absolute;inset:0 0 -10px;z-index:-1;background:var(--seigaiha) 0 0/40px 20px;
+  -webkit-mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,rgba(0,0,0,.55) 45%,transparent 100%);opacity:.9}
+[data-season="newyear"] .ume{display:block;width:26px;height:26px;color:var(--sea);flex:0 0 auto;align-self:center}
+[data-season="newyear"] h1,[data-season="newyear"] .dmain h2,[data-season="newyear"] .ghead h2{font-family:"Noto Serif TC","Noto Serif JP",serif;font-weight:900;letter-spacing:.02em}
+[data-season="newyear"] h1{font-size:23px}
+[data-season="newyear"] .htitle{align-items:center}
+[data-season="newyear"] .dnum{border-radius:12px;background:var(--sand);box-shadow:inset 0 0 0 1.5px var(--amber)}
+[data-season="newyear"] .dnum b{font-family:"Noto Serif TC",serif;font-weight:900}
+[data-season="newyear"] .dsec.today .dnum{background:var(--sea);color:var(--surface);box-shadow:inset 0 0 0 1.5px var(--sea-deep),0 0 0 3px var(--sea-soft)}
+[data-season="newyear"] .wave{display:none}
+[data-season="newyear"] .cord{display:block;height:6px;margin:-2px 0 12px;border-top:1.5px solid var(--sea);border-bottom:1.5px solid var(--amber);opacity:.75}
+[data-season="newyear"] .card{border-color:var(--line)}
+[data-season="newyear"] .chip[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--surface)}
+[data-season="newyear"] .today-pill{background:var(--sea)}
+[data-season="newyear"] .bar button{box-shadow:inset 0 -2px 0 var(--sea-deep)}
+[data-season="newyear"] .bdg.where{background:var(--amber-soft);color:var(--amber)}
+[data-season="newyear"] .bdg.pri{background:var(--sea-soft);color:var(--sea)}
+[data-season="newyear"] .iconbtn[aria-pressed="true"].p{background:var(--sea-soft);border-color:var(--sea);color:var(--sea)}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -264,7 +312,7 @@ dialog.staff{margin:0;width:100%;max-width:none;height:100%;max-height:none;bord
 <header class="gut">
   <div class="wrap">
     <div class="hrow">
-      <div class="htitle"><h1 id="tName">旅行購物清單</h1><span class="sub" id="tSub">載入緊…</span></div>
+      <div class="htitle"><svg class="ume" aria-hidden="true"><use href="#i-ume"/></svg><h1 id="tName">旅行購物清單</h1><span class="sub" id="tSub">載入緊…</span></div>
       <span class="hbtns">
         <button class="authbtn" id="authBtn"></button>
         <button class="themebtn" id="themeBtn" aria-label="切換深淺色"></button>
@@ -442,6 +490,7 @@ dialog.staff{margin:0;width:100%;max-width:none;height:100%;max-height:none;bord
   <symbol id="i-show" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
   <symbol id="i-go" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+  <symbol id="i-ume" viewBox="0 0 24 24"><g fill="currentColor"><circle cx="12" cy="5.6" r="4"/><circle cx="18.1" cy="10" r="4"/><circle cx="15.8" cy="17.2" r="4"/><circle cx="8.2" cy="17.2" r="4"/><circle cx="5.9" cy="10" r="4"/></g><circle cx="12" cy="12" r="2.6" style="fill:var(--surface)"/><g style="stroke:var(--amber)" stroke-width="1.2" stroke-linecap="round"><path d="M12 12V9.6M12 12l2.3-.8M12 12l1.4 2M12 12l-1.4 2M12 12l-2.3-.8"/></g></symbol>
 </svg>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -536,6 +585,11 @@ const shopLabel=(t,id)=>(t.shops||[]).find(s=>s.id===id)?.label||"";
 
 /* dates: read "2026年11月11日 - 2026年11月15日" from the trip's date text */
 const WD="日一二三四五六";
+function isNewYear(t){
+  const r=tripDates(t); if(!r) return false;
+  for(let d=new Date(r.start); d<=r.end; d.setDate(d.getDate()+1)) if(d.getMonth()===0 && d.getDate()<=3) return true;
+  return false;
+}
 function tripDates(t){
   const m=[...String(t?.sub||"").matchAll(/(\d{4})\s*年\s*(\d{1,2})\s*月\s*(\d{1,2})\s*日/g)];
   if(!m.length) return null;
@@ -587,6 +641,7 @@ function renderBar(t){
 function render(){
   pickTrip(); renderAuth();
   const t=T();
+  document.documentElement.dataset.season=isNewYear(t)?"newyear":"";
   renderTripbar(); renderPast(); renderBar(t);
   if(!t){
     $("#tName").textContent="旅行購物清單";
@@ -733,7 +788,7 @@ function renderByDay(shown,t){
     h+=`<section class="dsec${isToday?" today":""}" id="day-${n}">
       <div class="dhead"><div class="dnum"><span>Day</span><b>${n}</b></div>
         <div class="dmain"><h2>${esc(d.title||d.short||d.label)}</h2><div class="dmeta">${meta}</div></div>
-        ${g.length?`<span class="dcount">${g.length} 件</span>`:""}</div>${WAVE}
+        ${g.length?`<span class="dcount">${g.length} 件</span>`:""}</div>${WAVE}<div class="cord" aria-hidden="true"></div>
       ${g.length?g.map(i=>card(i,t,"day")).join(""):`<div class="dempty">呢日冇要買嘅嘢</div>`}
     </section>`;
   });
