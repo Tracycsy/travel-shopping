@@ -812,7 +812,7 @@ function card(i,t,view){
   const img=i.img?`<img src="${esc(photoUrl(i.img))}" alt="${esc(title)}" loading="lazy" onerror="this.remove()">`:"";
   const where=view==="day"? shopLabel(t,i.shop) : (i.day||"");
   const badges=[where?`<span class="bdg where">${esc(where)}</span>`:"",i.pri?`<span class="bdg pri">必買</span>`:"",
-    i.warn?`<span class="bdg warn">${esc(i.warn)}</span>`:"",i.gift?`<span class="bdg gift">送 ${esc(i.gift)}</span>`:""].join("");
+    i.warn?`<span class="bdg warn">${esc(i.warn)}</span>`:"",i.gift?`<span class="bdg gift">${esc(i.gift)}</span>`:""].join("");
   const meta=[i.brand && i.brand!==title?i.brand:"", i.size||"", i.zh&&i.en?i.en:""].filter(Boolean).map(esc).join(" · ");
   const l=toHkd(i,t);
   const lp=i.lp!=null?`<span><span class="amt">${local(i.lp,t)}</span>${l!=null?`<span class="conv">≈ ${money(l)}${taxOn()&&t.taxRate?" 退稅後":""}</span>`:""}</span>`:`<span class="conv" style="margin:0">未有${esc(L(t))}價</span>`;
