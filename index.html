@@ -152,11 +152,11 @@ input[type=number]{font-variant-numeric:tabular-nums}
 
 /* ── item card ── */
 .card{background:var(--surface);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:var(--shadow);overflow:hidden;transition:opacity .2s}
-.card.bought{opacity:.6}
+.card.bought,.card.skipped{opacity:.6}
 .ctop{display:flex;gap:12px;padding:12px 12px 10px}
 .thumb{flex:0 0 66px;width:66px;aspect-ratio:3/4;border-radius:10px;overflow:hidden;background:var(--surface2);border:1px solid var(--line2);display:grid;place-items:center;color:var(--faint)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
-.card.bought .thumb img{filter:grayscale(1)}
+.card.bought .thumb img,.card.skipped .thumb img{filter:grayscale(1)}
 .cmain{flex:1;min-width:0}
 .nzh{font-size:15px;font-weight:700;line-height:1.32;margin:0}
 .card.bought .nzh{text-decoration:line-through;text-decoration-color:var(--faint)}
@@ -182,6 +182,7 @@ input[type=number]{font-variant-numeric:tabular-nums}
 .acts{display:flex;align-items:center;gap:8px;padding:8px 10px;border-top:1px solid var(--line2);background:var(--surface2)}
 .buy{flex:1;height:44px;display:flex;align-items:center;justify-content:center;gap:6px;border:1px solid var(--line);background:var(--surface);border-radius:11px;font-size:14px;font-weight:700;cursor:pointer;transition:background-color .15s,color .15s,border-color .15s}
 .buy[aria-pressed="true"]{background:var(--sea);border-color:var(--sea);color:var(--surface)}
+.skip{flex:0 0 auto;height:44px;padding:0 11px;border:1px solid var(--line);background:var(--surface);border-radius:11px;font-size:13.5px;font-weight:650;color:var(--muted);cursor:pointer;white-space:nowrap}
 .qty{display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:11px;overflow:hidden;height:44px}
 .qty button{width:40px;height:44px;border:0;background:none;color:var(--muted);cursor:pointer;display:grid;place-items:center}
 .qty span{min-width:18px;text-align:center;font-size:14px;font-weight:750;font-variant-numeric:tabular-nums}
@@ -681,7 +682,7 @@ function renderPast(){
   el.hidden=!p.length; if(!p.length) return;
   $("#pastSum").textContent="往日行程（"+p.length+"）";
   $("#pastList").innerHTML=p.map(x=>{
-    const its=tripItems(x.id), b=its.filter(i=>i.bought).length;
+    const its=tripItems(x.id).filter(i=>!i.skipped), b=its.filter(i=>i.bought).length;
     return `<button class="prow" data-trip="${esc(x.id)}"><div><div class="nm">${esc(x.name)}</div><div class="mt">${esc(x.sub||"")}${its.length?"，買咗 "+b+" / "+its.length+" 件":""}</div></div><span class="go">${ic("go","sm")}</span></button>`;
   }).join("");
 }
@@ -725,12 +726,14 @@ function renderSeg(t){
 $("#seg").onclick=e=>{const b=e.target.closest("[data-v]"); if(!b) return; ls.set("view:"+cur,b.dataset.v); render();};
 
 function renderChips(t){
-  const defs=[["all","全部"],["todo","未買"],["pri","必買"],["win",L(t)+"較平"],["lose","香港較平"],["gift","送人"]];
+  const its=tripItems(cur), nb=its.filter(i=>i.bought&&!i.skipped).length, ns=its.filter(i=>i.skipped).length;
+  const defs=[["all","全部"],["todo","未買"],["bought","已買"+(nb?" "+nb:"")],["skip","唔買"+(ns?" "+ns:"")],["pri","必買"],["win",L(t)+"較平"],["lose","香港較平"],["gift","送人"]];
   $("#chips").innerHTML=defs.map(([k,v])=>`<button class="chip" data-f="${k}" aria-pressed="${filter===k}">${v}</button>`).join("");
 }
 $("#chips").onclick=e=>{const b=e.target.closest("[data-f]"); if(b){filter=b.dataset.f;render();}};
 
 function setStats(its,t){
+  its=its.filter(i=>!i.skipped);
   const b=its.filter(i=>i.bought).length;
   $("#stats").hidden=!t;
   $("#sBought").textContent=b+"/"+its.length;
@@ -746,8 +749,11 @@ function setStats(its,t){
 }
 
 function passes(i,t){
+  if(filter==="skip") return !!i.skipped;
+  if(i.skipped) return false;
   switch(filter){
     case "todo": return !i.bought;
+    case "bought": return !!i.bought;
     case "pri": return !!i.pri;
     case "win": return verdict(i,t).cls==="win";
     case "lose": return verdict(i,t).cls==="lose";
@@ -762,7 +768,7 @@ function renderList(its,t){
     $("#list").innerHTML=`<div class="empty"><b>清單仲係空嘅</b><br>傳截圖或者貨品名畀 Claude，佢會查埋${esc(L(t))}同香港價錢再加入嚟。<br>或者撳下面「＋ 新增商品」自己加。</div>`;return;
   }
   const shown=its.filter(i=>passes(i,t));
-  if(!shown.length){$("#list").innerHTML=`<div class="empty">呢個篩選冇貨品。</div>`;return;}
+  if(!shown.length){$("#list").innerHTML=`<div class="empty">${filter==="bought"?"仲未有已買嘅貨品。":filter==="skip"?"未有決定唔買嘅貨品。":"呢個篩選冇貨品。"}</div>`;return;}
   if(viewMode(t)==="day") return renderByDay(shown,t);
   const shops=t.shops||[], order=shops.map(s=>s.id);
   const groups={};
@@ -822,17 +828,19 @@ function card(i,t,view){
   const editBtn=canWrite&&!t.archived?`<div class="linkbtns"><button class="lbtn" data-act="edit">修改</button></div>`:"";
   const more=(rows||i.note||editBtn)?`<details class="more"><summary>詳情${ic("chev")}</summary><div class="mbody">${rows}${i.note?`<div class="note">${esc(i.note)}</div>`:""}${editBtn}</div></details>`:"";
   const dis=canWrite?"":" disabled";
-  return `<article class="card${b?" bought":""}" data-id="${esc(i.id)}">
+  return `<article class="card${i.skipped?" skipped":b?" bought":""}" data-id="${esc(i.id)}">
     <div class="ctop"><div class="thumb">${img||ic("camera")}</div>
       <div class="cmain"><h3 class="nzh">${esc(title)}</h3>${meta?`<div class="meta">${meta}</div>`:""}
         ${i.local?`<button class="lname" data-act="staff" aria-label="放大俾店員睇：${esc(i.local)}">${ic("show")}<span>${esc(i.local)}</span></button>`:""}
         ${badges?`<div class="badges">${badges}</div>`:""}</div></div>
     <div class="price">${lp}${hk}</div>
     ${v.txt?`<div class="verdict ${v.cls}">${esc(v.txt)}</div>`:""}
-    <div class="acts">
+    <div class="acts">${i.skipped?`
+      <button class="buy" data-act="skip"${dis}>放返入清單</button>`:`
       <button class="buy" data-act="buy" aria-pressed="${b}"${dis}>${b?ic("check")+"已買":"買咗未？"}</button>
+      ${b?"":`<button class="skip" data-act="skip"${dis}>唔買</button>`}
       <div class="qty"><button data-act="minus" aria-label="減一件"${dis}>${ic("minus","sm")}</button><span aria-label="數量">${q}</span><button data-act="plus" aria-label="加一件"${dis}>${ic("plus","sm")}</button></div>
-      <button class="iconbtn p" data-act="pri" aria-pressed="${!!i.pri}" title="必買" aria-label="必買"${dis}>${ic("star")}</button>
+      <button class="iconbtn p" data-act="pri" aria-pressed="${!!i.pri}" title="必買" aria-label="必買"${dis}>${ic("star")}</button>`}
     </div>
     ${more}
   </article>`;
@@ -845,6 +853,7 @@ $("#list").onclick=e=>{
   if(act==="edit") return openItemDlg(it);
   if(!canWrite) return;
   if(act==="buy") updateItem(id,{bought:!it.bought});
+  if(act==="skip"){ const s=!it.skipped; updateItem(id,s?{skipped:true,bought:false}:{skipped:false}).then(ok=>ok&&toast(s?"已移去「唔買」":"已放返入清單")); }
   if(act==="plus") updateItem(id,{qty:(it.qty||1)+1});
   if(act==="minus" && (it.qty||1)>1) updateItem(id,{qty:(it.qty||1)-1});
   if(act==="pri") updateItem(id,{pri:!it.pri});
